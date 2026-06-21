@@ -1,0 +1,26 @@
+[
+  {
+    "eventType": "product.update",
+    "requiresValidation": true,
+    "transformStrategy": "normalize",
+    "processingDelayMs": 300
+  },
+  {
+    "eventType": "price.change",
+    "requiresValidation": true,
+    "transformStrategy": "passthrough",
+    "processingDelayMs": 150
+  },
+  {
+    "eventType": "inventory.sync",
+    "requiresValidation": false,
+    "transformStrategy": "enrich",
+    "processingDelayMs": 500
+  },
+  {
+    "eventType": "campaign.start",
+    "requiresValidation": true,
+    "transformStrategy": "normalize",
+    "processingDelayMs": 200
+  }
+]

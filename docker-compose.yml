@@ -1,0 +1,12 @@
+version: '3.8'
+
+# Just the app for now — no external dependencies needed (uses H2 in-memory).
+# If you add Kafka later, add zookeeper + kafka services here.
+
+services:
+  pipeline-dashboard:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: default

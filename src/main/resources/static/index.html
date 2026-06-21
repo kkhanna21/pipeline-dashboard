@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pipeline Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Pipeline Dashboard</h1>
+    <p class="subtitle">Config-driven event ingestion — real-time view</p>
+  </header>
+
+  <main>
+
+    <!-- Stats bar -->
+    <section class="stats-bar">
+      <div class="stat-card" id="stat-received">
+        <span class="stat-num">—</span>
+        <span class="stat-label">Received</span>
+      </div>
+      <div class="stat-card" id="stat-processing">
+        <span class="stat-num">—</span>
+        <span class="stat-label">Processing</span>
+      </div>
+      <div class="stat-card" id="stat-processed">
+        <span class="stat-num">—</span>
+        <span class="stat-label">Processed</span>
+      </div>
+      <div class="stat-card" id="stat-failed">
+        <span class="stat-num">—</span>
+        <span class="stat-label">Failed</span>
+      </div>
+    </section>
+
+    <!-- Submit an event -->
+    <section class="ingest-form">
+      <h2>Submit Event</h2>
+      <form id="event-form">
+        <label>
+          Source
+          <input type="text" id="source" placeholder="e.g. product-service" required />
+        </label>
+        <label>
+          Event Type
+          <select id="eventType">
+            <option value="product.update">product.update</option>
+            <option value="price.change">price.change</option>
+            <option value="inventory.sync">inventory.sync</option>
+            <option value="campaign.start">campaign.start</option>
+          </select>
+        </label>
+        <label>
+          Payload (JSON)
+          <textarea id="payload" rows="4" placeholder='{"itemId": "abc123", "price": 9.99}'></textarea>
+        </label>
+        <button type="submit">Send Event</button>
+        <span id="form-status"></span>
+      </form>
+    </section>
+
+    <!-- Live event feed -->
+    <section class="event-feed">
+      <h2>Live Feed <span class="live-dot"></span></h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Source</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Received</th>
+          </tr>
+        </thead>
+        <tbody id="events-tbody">
+          <tr><td colspan="5" class="empty">No events yet. Submit one above.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
